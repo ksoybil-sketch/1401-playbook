@@ -715,6 +715,27 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // --- Kullanım raporu özeti (src/lib/kullanimRaporu.ts) ---------------
+    // Panelde "Rapor al" denince yazılır. Belge kimliği raporun günüdür
+    // (YYYY-AA-GG): aynı gün ikinci rapor aynı belgeyi günceller.
+    // İçinde yalnızca toplam sayılar vardır — kişi, kimlik ya da mağaza
+    // kırılımı yok; raporun kendisi hiçbir yere kaydedilmez. Tek işi, bir
+    // sonraki raporun "önceki rapora göre" sütununu doldurmasıdır.
+    // Yalnızca uygulama geliştiricisi: rapor da yalnızca ona görünür.
+    match /kullanimRaporlari/{tarih} {
+      allow read: if isAdmin();
+      allow create, update: if isAdmin()
+        && request.resource.data.keys().hasOnly(['tarih', 'gun', 'ozet', 'olusturuldu'])
+        && request.resource.data.tarih == tarih
+        && request.resource.data.gun is int
+        && request.resource.data.gun > 0
+        && request.resource.data.gun <= 400
+        && request.resource.data.ozet is map
+        && request.resource.data.ozet.keys().size() <= 30
+        && nearNow(request.resource.data.olusturuldu, 10 * 60 * 1000);
+      allow delete: if isAdmin();
+    }
+
     // --- Evde ders çalışma kodu (derslikKodlari) -------------------------
     // Mağaza başına tek kod. Kodu bilen giriş yapmadan okuyabilir —
     // pairingCodes ile aynı desen (kodu bilmek kanıttır, var olmayan kod

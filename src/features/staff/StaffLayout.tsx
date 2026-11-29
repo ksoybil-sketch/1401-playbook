@@ -97,6 +97,8 @@ export const StaffLayout: React.FC = () => {
     { to: '/bildirimler', label: 'E-posta bildirimleri', icon: 'send', perm: 'ekran.bildirimler' },
     // Yetkiler: kim neyi görür/değiştirir. Kahve Operasyon Direktörü ve geliştirici (sabit).
     ...(can(s.role, 'manageTeam') ? [{ to: '/yetkiler', label: 'Yetkiler', icon: 'key' as IconName }] : []),
+    // Kullanım raporu: canlı veriden, düğmeye basınca (yalnızca geliştirici).
+    ...(isDevRole(s.role) ? [{ to: '/kullanim', label: 'Kullanım raporu', icon: 'chart' as IconName }] : []),
     // Demo ve emülatör paketinde: demoyu deneyenlerin izi (yalnızca geliştirici).
     ...(ACTIVITY_LOG && can(s.role, 'manageAi') ? [{ to: '/demo-kaydi', label: 'Demo kaydı', icon: 'info' as IconName }] : [])
   ] as NavItem[]).filter((n) => !n.perm || allow(s.role, n.perm));

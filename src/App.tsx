@@ -20,6 +20,7 @@ import { ExamPage } from './features/barista/ExamPage';
 import { RequestsPage as StoreRequestsPage } from './features/barista/RequestsPage';
 import { RequestsPage } from './features/staff/RequestsPage';
 import { RequestStatsPage } from './features/staff/RequestStatsPage';
+import { UsagePage } from './features/staff/UsagePage';
 import { NewProductPage } from './features/staff/NewProductPage';
 import { FeedbackPage } from './features/staff/FeedbackPage';
 import { NotificationsPage } from './features/staff/NotificationsPage';
@@ -226,6 +227,8 @@ const Screens: React.FC<{ session: ReturnType<typeof useSession.getState>['sessi
             {allow(session.role, 'ekran.akademi') && <Route path="icerik/modul/:moduleId" element={<KeyBy param="moduleId"><ModuleEditorPage /></KeyBy>} />}
             {allow(session.role, 'ekran.akademi') && <Route path="icerik/ders/:lessonId" element={<KeyBy param="lessonId"><LessonEditorPage /></KeyBy>} />}
             {ACTIVITY_LOG && can(session.role, 'manageAi') && <Route path="demo-kaydi" element={<DemoLogPage />} />}
+            {/* Kullanım raporu: yalnızca uygulama geliştiricisi (okuma kotası harcar). */}
+            {isDevRole(session.role) && <Route path="kullanim" element={<UsagePage />} />}
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
         </Routes>

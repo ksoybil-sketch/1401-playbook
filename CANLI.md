@@ -85,8 +85,14 @@ haftanın sınav hakkı da yenilenir.
 
 ## Kullanım nasıl gidiyor?
 
-Kim uygulamayı açıyor, hangi ekranlar işliyor, nerede takılıyorlar (şifreni sorar,
-şifre ekranda görünmez):
+**En kolay yol: panelde Kullanım raporu.** Sol menüde, yalnızca sende görünür.
+Dönemi seç (7 / 14 / 30 / 90 gün), **Rapor al** de. Terminal ve şifre gerekmez.
+Sayfa açılışında rapor üretilmez; düğmeye basınca canlı veriden çıkar ve ~600 belge
+okur (günlük kotanın ~%1'i). Her rapordan sonra **kişi içermeyen özeti** kaydedilir;
+bir sonraki rapor "önceki rapora göre" sütununu buradan doldurur ve 14 gün geçmişse
+sayfa bunu hatırlatır. Veri yetersiz bölümler uydurmaz, neyi beklediklerini söyler.
+
+Aynı raporun terminal sürümü (şifreni sorar, şifre ekranda görünmez):
 
 ```bash
 npm run kullanim -- --gun 7
