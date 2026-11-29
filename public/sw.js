@@ -10,7 +10,9 @@
  *  - Başka sitelere (Firebase, Google) giden isteklere karışılmaz.
  */
 // v2: v1 eksik parça için Hosting'in döndürdüğü index.html'i JS diye saklamış olabilir (H5).
-const CACHE = 'campus-v2';
+// v3: statik sayfalar (/indir/, /copsreport/) uygulama kabuğu diye saklanmış olabilir —
+//     aşağıdaki geçiş kuralı bunu engelliyor, sürüm artışı da eski kaydı siliyor.
+const CACHE = 'campus-v3';
 
 /**
  * Yanıt, istenen dosyanın türünde mi? Hosting eksik dosya için 200 ile
@@ -41,6 +43,14 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   const url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== self.location.origin) return;
+
+  /*
+   * Statik sayfalar uygulama değil: kurulum yönergesi (/indir/) ve kullanım
+   * raporu (/copsreport/). Bunlara karışılmaz. Karışılsa aşağıdaki "sayfa"
+   * kuralı yanıtı /index.html diye saklar ve çevrimdışı açılışta uygulamanın
+   * yerine o sayfa çıkar.
+   */
+  if (/^\/(indir|copsreport)(\/|$)/.test(url.pathname)) return;
 
   // Sayfa: önce ağ (yeni sürüm hemen gelsin), çevrimdışıysa saklanan.
   if (req.mode === 'navigate' || url.pathname === '/' || url.pathname === '/index.html') {

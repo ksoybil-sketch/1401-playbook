@@ -4,6 +4,7 @@
 |---|---|
 | **Canlı adres** | https://1401-campus.web.app (eski `playbook-1401.web.app` de aynı yayını açar) |
 | **Kurulum yönergesi** | https://1401-campus.web.app/indir/ |
+| **Kullanım raporu** | https://1401-campus.web.app/#/copsreport (ya da `/copsreport/`). Kahve Operasyonu'na gönderilen statik rapor sayfası; `public/copsreport/index.html`. Giriş istemez — **adresi bilen herkes açar.** Yeni rapor için bu dosya değiştirilip canlıya dağıtılır. |
 | **Android uygulaması** | `apk/1401-campus-1.2.apk`: mesajla gönder. Canlı adresi açar. Herkese açık son sürüm: github.com/ksoybil-sketch/1401-campus-indir (releases/latest). |
 | **iPhone** | Telefonu kabloyla bağla, `npm run iphone`. Ücretsiz Apple hesabında 7 günde bir yenilenir. |
 | **Demo (deneme alanı)** | https://playbook-demo-1401.web.app |

@@ -57,6 +57,15 @@
           ]
         },
         {
+          "source": "/copsreport/**",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache"
+            }
+          ]
+        },
+        {
           "source": "/",
           "headers": [
             {
@@ -139,6 +148,15 @@
         },
         {
           "source": "/indir/**",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache"
+            }
+          ]
+        },
+        {
+          "source": "/copsreport/**",
           "headers": [
             {
               "key": "Cache-Control",

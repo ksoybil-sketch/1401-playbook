@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#100E0D">
+<title>1401 Campus — Kullanım alışkanlıkları raporu</title>
+<link rel="icon" href="/icons/logo.svg" type="image/svg+xml">
+<style>
+  /* Inter (değişken) — uygulamanın kendi yazı tipi, gömülü. */
+  @font-face {
+    font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: swap;
+    src: url('/fonts/inter-latin-ext.woff2') format('woff2-variations');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+      U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+      U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face {
+    font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: swap;
+    src: url('/fonts/inter-latin.woff2') format('woff2-variations');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+      U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+      U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+
+  /* Tek kolon, espresso zemin üzerinde crema metin; bölümler amber kılcal
+     çizgiyle ayrılır, her grafik bean renkli bir kart üzerinde durur. */
+  :root {
+    color-scheme: dark;
+    --plane: #100E0D;
+    --card: #171413;
+    --card-2: #1E1A18;
+    --line: #2C2724;
+    --ink: #F2EDE7;
+    --ink-2: #B5ADA5;
+    --ink-3: #8C857F;
+    --amber: #D9A066;
+    --amber-ink: #E8B47E;
+    --s1: #3987e5;
+    --s2: #d95926;
+    --good: #0ca30c;
+    --warn: #fab219;
+    --crit: #d03b3b;
+    --grid: #2c2c2a;
+    --body: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      color-scheme: light;
+      --plane: #F7F1E8; --card: #FFFBF4; --card-2: #F2EADD; --line: #E0D4C2;
+      --ink: #231A14; --ink-2: #55483E; --ink-3: #6D5E53;
+      --amber: #8A5A2B; --amber-ink: #8A5A2B;
+      --s1: #2a78d6; --s2: #c2501f;
+      --good: #0a7d0a; --warn: #9a6a0a; --crit: #b32f2f;
+      --grid: #E0D4C2;
+    }
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --plane: #F7F1E8; --card: #FFFBF4; --card-2: #F2EADD; --line: #E0D4C2;
+    --ink: #231A14; --ink-2: #55483E; --ink-3: #6D5E53;
+    --amber: #8A5A2B; --amber-ink: #8A5A2B;
+    --s1: #2a78d6; --s2: #c2501f;
+    --good: #0a7d0a; --warn: #9a6a0a; --crit: #b32f2f;
+    --grid: #E0D4C2;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  img { max-width: 100%; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0;
+    background: var(--plane);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: calc(env(safe-area-inset-top, 0px) + 2.5rem) calc(env(safe-area-inset-bottom, 0px) + 4rem);
+    display: flex;
+    flex-direction: column;
+    gap: 2.75rem;
+  }
+  h1, h2, h3 { text-wrap: balance; margin: 0; letter-spacing: -0.015em; }
+  h1 { font-size: clamp(1.6rem, 4.6vw, 2.4rem); line-height: 1.18; font-weight: 700; }
+  h2 { font-size: clamp(1.15rem, 3vw, 1.4rem); font-weight: 700; }
+  h3 { font-size: 1rem; font-weight: 600; }
+  p { margin: 0; }
+  strong { font-weight: 600; color: var(--ink); }
+  .tnum { font-variant-numeric: tabular-nums; }
+
+  .eyebrow { font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber-ink); font-weight: 600; }
+  header { display: flex; flex-direction: column; gap: 0.9rem; }
+  header .meta { color: var(--ink-3); font-size: 13.5px; }
+  .lede { color: var(--ink-2); max-width: 62ch; }
+
+  section { display: flex; flex-direction: column; gap: 1.1rem; }
+  section > .intro { color: var(--ink-2); max-width: 66ch; }
+  .rule { height: 1px; background: var(--line); border: 0; margin: 0; }
+
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.75rem; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+  .stat .v { font-size: 1.65rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  .stat .k { font-size: 12.5px; color: var(--ink-3); }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1.15rem 1.15rem 1rem; display: flex; flex-direction: column; gap: 0.95rem; min-width: 0; margin: 0; }
+  .card-head { display: flex; flex-direction: column; gap: 0.2rem; }
+  .card-head .t { font-weight: 600; font-size: 0.98rem; }
+  .card-head .s { font-size: 12.5px; color: var(--ink-3); }
+  figcaption { font-size: 12.5px; color: var(--ink-3); }
+
+  .cols { display: flex; align-items: flex-end; gap: 2px; height: 170px; border-bottom: 1px solid var(--grid); }
+  .col { flex: 1 1 0; min-width: 0; position: relative; display: flex; align-items: flex-end; height: 100%; }
+  .col .bar { width: 100%; background: var(--s1); border-radius: 4px 4px 0 0; min-height: 1px; transition: filter .12s ease; }
+  .col .bar.hi { background: var(--amber); }
+  .col .bar.dim { background: var(--ink-3); opacity: .5; }
+  .col:hover .bar, .col:focus-visible .bar { filter: brightness(1.25); }
+  .col:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; border-radius: 4px; }
+  .tip {
+    position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%);
+    background: var(--card-2); color: var(--ink); border: 1px solid var(--line);
+    border-radius: 7px; padding: 0.3rem 0.5rem; font-size: 12px; white-space: nowrap;
+    opacity: 0; pointer-events: none; transition: opacity .12s ease; z-index: 3;
+    font-variant-numeric: tabular-nums;
+  }
+  .col:hover .tip, .col:focus-visible .tip { opacity: 1; }
+  .xaxis { display: flex; gap: 2px; font-size: 10.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .xaxis span { flex: 1 1 0; min-width: 0; text-align: center; overflow: hidden; }
+  .peaks { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; font-size: 12.5px; color: var(--ink-2); }
+  .peaks b { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  .rows { display: flex; flex-direction: column; gap: 0.5rem; margin: 0; }
+  .row { display: grid; grid-template-columns: minmax(96px, 150px) 1fr auto; align-items: center; gap: 0.6rem; font-size: 13.5px; }
+  .row .nm { color: var(--ink-2); min-width: 0; overflow-wrap: break-word; }
+  .row .tr { background: var(--card-2); border-radius: 5px; height: 14px; min-width: 0; overflow: hidden; }
+  .row .fl { height: 100%; border-radius: 5px; background: var(--s1); min-width: 2px; display: block; }
+  .row .fl.s2 { background: var(--s2); }
+  .row .fl.good { background: var(--good); }
+  .row .fl.warn { background: var(--warn); }
+  .row .fl.crit { background: var(--crit); }
+  .row .vl { font-variant-numeric: tabular-nums; font-weight: 600; min-width: 2.6em; text-align: right; }
+
+  .tag { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .tag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; }
+  .tag.good { color: var(--good); }
+  .tag.warn { color: var(--warn); }
+  .tag.crit { color: var(--crit); }
+
+  .acts { display: flex; flex-direction: column; gap: 0.75rem; }
+  .act { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--amber); border-radius: 10px; padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; }
+  .act.crit { border-left-color: var(--crit); }
+  .act.ok { border-left-color: var(--good); }
+  .act h3 { font-size: 0.98rem; font-weight: 700; }
+  .act p { color: var(--ink-2); font-size: 14px; }
+  .act .ask { color: var(--amber-ink); font-size: 13.5px; font-weight: 500; }
+
+  .scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+  th, td { padding: 0.55rem 0.75rem; text-align: left; white-space: nowrap; }
+  thead th { font-weight: 600; font-size: 12px; color: var(--ink-3); border-bottom: 1px solid var(--line); }
+  tbody tr + tr td { border-top: 1px solid var(--line); }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  tbody tr.zero td { color: var(--ink-3); }
+
+  .gauge { display: flex; flex-direction: column; gap: 0.4rem; }
+  .gauge .tr { background: var(--card-2); border-radius: 6px; height: 26px; position: relative; overflow: hidden; }
+  .gauge .fl { height: 100%; background: var(--s2); border-radius: 6px; display: flex; align-items: center; padding-inline: 0.5rem; font-size: 12px; font-weight: 600; color: #fff; }
+  .gauge .lbls { display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .big { font-size: clamp(2rem, 7vw, 3rem); font-weight: 700; line-height: 1; color: var(--amber-ink); font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
+
+  footer { color: var(--ink-3); font-size: 13px; display: flex; flex-direction: column; gap: 0.6rem; }
+  .def { background: var(--card-2); border: 1px solid var(--line); border-radius: 10px; padding: 0.8rem 1rem; font-size: 13.5px; color: var(--ink-2); }
+  .def b { color: var(--ink); }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  @media (max-width: 420px) {
+    .row { grid-template-columns: minmax(76px, 110px) 1fr auto; font-size: 12.5px; }
+    .cols { height: 140px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header>
+    <span class="eyebrow">1401 Coffee · Kahve Operasyonu</span>
+    <h1>1401 Campus ilk 14 gün kullanım alışkanlıkları raporu</h1>
+    <p class="meta tnum">15–29 Kasım 2026 · 13 mağaza · canlı sistem</p>
+    <p class="lede">
+      Uygulamanın ilk iki haftasında mağazalarda ne olduğunu, ekibin uygulamayı günün hangi
+      saatlerinde ve ne için açtığını özetliyor. Rakamların tamamı canlı sistemden okundu.
+    </p>
+  </header>
+
+  <div class="def">
+    <b>Hareket</b> = uygulamada tamamlanan bir iş: bir dersin bitirilmesi, sınav teslimi,
+    bülten okuması, talep açılması. Ekran gezinmesi ayrı sayılır.
+  </div>
+
+  <div class="stats">
+    <div class="stat"><span class="v tnum">12<span style="color:var(--ink-3);font-size:1rem">/13</span></span><span class="k">mağaza uygulamayı kullandı</span></div>
+    <div class="stat"><span class="v tnum">49</span><span class="k">barista hareket bıraktı</span></div>
+    <div class="stat"><span class="v tnum">2.181</span><span class="k">hareket</span></div>
+    <div class="stat"><span class="v tnum">1.868</span><span class="k">ders tamamlandı</span></div>
+    <div class="stat"><span class="v tnum">108</span><span class="k">sınav denemesi</span></div>
+    <div class="stat"><span class="v tnum">76</span><span class="k">modül sınavla geçildi</span></div>
+  </div>
+
+  <hr class="rule">
+
+  <section>
+    <span class="eyebrow">01 · Günün ritmi</span>
+    <h2>Uygulama vardiya değişimlerinde açılıyor</h2>
+    <p class="intro">
+      En yoğun iki saat <strong>13:00–14:00</strong> ve <strong>17:00–18:00</strong>. Üçüncü bir
+      yığılma <strong>22:00</strong>'de. Gece 00:00–06:00 arasında toplam <strong>16 hareket</strong> var —
+      uygulama evde ödev olarak değil, mağazada iş sırasında kullanılıyor.
+    </p>
+    <figure class="card">
+      <div class="card-head">
+        <span class="t">Hareketlerin saat dağılımı</span>
+        <span class="s">Türkiye saati · 14 günün toplamı · 2.181 hareket</span>
+      </div>
+      <div class="cols" id="hours" role="img" aria-label="Saat dağılımı: zirveler 13:00, 18:00 ve 17:00'de; gece saatleri neredeyse boş."></div>
+      <div class="xaxis" id="hoursAxis"></div>
+      <div class="peaks">
+        <span>13:00 <b>351</b></span>
+        <span>18:00 <b>273</b></span>
+        <span>17:00 <b>266</b></span>
+        <span>14:00 <b>244</b></span>
+        <span>22:00 <b>103</b></span>
+        <span>00:00–06:00 <b>16</b></span>
+      </div>
+      <figcaption>Sütunlar üzerine gelince saat ve hareket sayısı görünür.</figcaption>
+    </figure>
+  </section>
+
+  <hr class="rule">
+
+  <section>
+    <span class="eyebrow">02 · Tereddüt haritası</span>
+    <h2>Hangi reçeteye kaç kez bakıldığını kaydediyoruz</h2>
+    <p class="intro">
+      Bu liste bir tereddüt haritası gibi çalışıyor: ekip hangi içecekte durup kontrol ediyor,
+      onu gösteriyor. Açık ara birinci <strong>ristretto</strong>; arkasından tahinli latte,
+      caramel macchiato, americano, spanish latte ve lotus biscoff geliyor.
+      Bir sonraki eğitimin konusunu seçmek için anket yapmaya gerek kalmıyor.
+    </p>
+    <figure class="card">
+      <div class="card-head">
+        <span class="t">En çok bakılan reçeteler</span>
+        <span class="s">Reçete ekranı açılış sayısı · 14 gün</span>
+      </div>
+      <div class="rows" id="recipes"></div>
+      <figcaption>Listeden bir test kaydı çıkarıldı. Reçete kaydı mağaza düzeyindedir, kişiye bağlı değildir.</figcaption>
+    </figure>
+  </section>
+
+  <hr class="rule">
+
+  <section>
+    <span class="eyebrow">03 · Sınav hızı</span>
+    <h2>On soruluk sınav ortalama iki dakikada bitiyor</h2>
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;gap:1.25rem;align-items:baseline">
+        <div><span class="big">12</span> <span style="color:var(--ink-2);font-size:14px">saniye / soru</span></div>
+        <p style="color:var(--ink-2);font-size:14px;max-width:46ch;min-width:200px;flex:1">
+          Sınav 10 sorudan oluşuyor ve baristanın 15 dakika hakkı var. Teslim süresi
+          ortalaması <strong>2 dakika</strong>; en uzun teslim 23 dakika sürmüş.
+        </p>
+      </div>
+      <div class="gauge">
+        <div class="tr"><div class="fl" style="width:13.3%">2 dk</div></div>
+        <div class="lbls"><span>teslim süresi ortalaması</span><span>tanınan süre: 15 dk</span></div>
+      </div>
+      <p style="color:var(--ink-2);font-size:14px">
+        Soru havuzları modüle göre 53 ile 199 soru arasında değişiyor ve her sınavda rastgele
+        on soru seçiliyor. <strong>Soru çeşitliliğini artırmak ya da zorluk seviyesini
+        yükseltmek isterseniz, elimizdeki en net veri bu sayı.</strong> 108 denemenin 104'ü
+        teslim edildi, yalnızca 4'ü yarım kaldı — yani sınav ekranı anlaşılıyor,
+        tartışılacak olan sorunun kendisi.
+      </p>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section>
+    <span class="eyebrow">04 · Eğri</span>
+    <h2>Hareketin yüzde yetmişi ilk üç günde oldu</h2>
+    <p class="intro">
+      19, 20 ve 21 Kasım'da 1.517 hareket kaydedildi — iki haftanın tamamının
+      <strong>%70'i</strong>. Sonraki günlerde ortalama <strong>günde 94 hareket</strong>e indi.
+      Bu beklenen bir eğri ve kötü bir haber değil; ama kendi haline bırakılırsa sönme eğrisidir.
+    </p>
+    <figure class="card">
+      <div class="card-head">
+        <span class="t">Gün gün hareket</span>
+        <span class="s">16–28 Kasım · amber sütunlar açılış günleri</span>
+      </div>
+      <div class="cols" id="days" role="img" aria-label="Günlük hareket: 19, 20 ve 21 Kasım'da 569, 493 ve 455; sonraki günler 70 ile 129 arasında."></div>
+      <div class="xaxis" id="daysAxis"></div>
+      <div class="peaks">
+        <span>İlk üç gün <b>1.517</b> hareket</span>
+        <span>Sonraki yedi gün <b>657</b> hareket</span>
+        <span>Günlük ortalama <b>94</b></span>
+      </div>
+    </figure>
+  </section>
+
+  <hr class="rule">
+
+  <section>
+    <span class="eyebrow">05 · Operasyon</span>
+    <h2>Operasyondan müdahale edilebilecekler</h2>
+    <p class="intro">
+      Aşağıdaki altı maddenin hepsi mağaza düzeyinde görünüyor ve hepsi operasyon tarafından
+      çözülebilir. Kişi adı verilmemiştir; önemli olan hangi mağazada hangi adımın tıkandığı.
+    </p>
+
+    <div class="acts">
+
+      <div class="act crit">
+        <h3>1 · Hilltown uygulamayı kurmadı</h3>
+        <p>
+          Mağaza telefonu hiç bağlanmadı ve beş baristaya verilen davet kodlarının
+          beşinin de süresi geçti. Burada "kullanmıyorlar" değil, <strong>hiç başlamadılar</strong>.
+        </p>
+        <p class="ask">Yeni kodlar ve yerinde bir kurulum yeterli.</p>
+      </div>
+
+      <div class="act">
+        <h3>2 · Marmara Forum ve Sancaktepe: ders tamam, sınav yok</h3>
+        <p>
+          İki mağaza da derslerin çoğunu bitirmiş, ama hiç sınava girmemiş. Bilgi var, onay yok.
+        </p>
+        <div class="rows" style="margin-top:.2rem">
+          <div class="row"><span class="nm">Marmara Forum · ders</span><span class="tr"><span class="fl" style="width:100%"></span></span><span class="vl">242</span></div>
+          <div class="row"><span class="nm">Marmara Forum · sınav</span><span class="tr"><span class="fl s2" style="width:0"></span></span><span class="vl">0</span></div>
+          <div class="row"><span class="nm">Sancaktepe · ders</span><span class="tr"><span class="fl" style="width:84%"></span></span><span class="vl">203</span></div>
+          <div class="row"><span class="nm">Sancaktepe · sınav</span><span class="tr"><span class="fl s2" style="width:0"></span></span><span class="vl">0</span></div>
+        </div>
+        <p class="ask">Nedeni mağaza müdürlerine sorulabilir; bir sınav günü belirlemek yeterli olabilir.</p>
+      </div>
+
+      <div class="act crit">
+        <h3>3 · Metropol'deki 10 baristanın 7'si uygulamaya hiç girmemiş</h3>
+        <p>
+          Onunun da PIN'i hazır. Mağazanın toplam hareketi 12; hiç ders tamamlanmamış,
+          buna karşın 9 sınav denemesi yapılmış.
+        </p>
+        <div class="rows" style="margin-top:.2rem">
+          <div class="row"><span class="nm">Hiç girmeyen</span><span class="tr"><span class="fl crit" style="width:70%"></span></span><span class="vl">7</span></div>
+          <div class="row"><span class="nm">Kullanan</span><span class="tr"><span class="fl good" style="width:30%"></span></span><span class="vl">3</span></div>
+        </div>
+        <p class="ask">Sayı az olduğu için sebebi veriden okunamıyor; müdürle bir görüşme gerekiyor.</p>
+      </div>
+
+      <div class="act">
+        <h3>4 · Mağaza telefonlarında uygulamanın son açılışı</h3>
+        <p>Altı mağazanın telefonu üç günden uzun süredir açılmadı. Telefon kapalıyken ne ders olur ne sınav.</p>
+        <div class="rows" style="margin-top:.2rem" id="phones"></div>
+        <p style="font-size:12.5px;color:var(--ink-3)">Diğer altı mağaza son 24 saat içinde uygulamayı açtı.</p>
+      </div>
+
+      <div class="act">
+        <h3>5 · Yirmi dokuz kişi uygulamada hiçbir şey yapmadı</h3>
+        <p>
+          PIN'i hazır olan 78 baristadan 29'u iki hafta boyunca tek bir iş yapmadı.
+          Bunların 24'ü uygulamayı hiç açmadı; 5'i açıp hiçbir şey yapmadan çıktı —
+          bu ikinci grup için giriş sonrası ilk ekranın ne yapacağını söylemediği anlamına geliyor.
+        </p>
+        <div class="rows" style="margin-top:.2rem" id="idle"></div>
+        <p class="ask">
+          Bu listede işten ayrılanlar varsa çıkarılmalı — hem liste doğru olur hem de
+          devir (turnover) oranımızı buradan görebiliriz.
+        </p>
+      </div>
+
+      <div class="act ok">
+        <h3>6 · Örnek alınacaklar: Bursa Stadyum ve Moda Cadde</h3>
+        <p>
+          Bursa Stadyum <strong>dört kişiyle</strong> 388 ders ve 26 sınav yapmış.
+          Moda Cadde <strong>47 sınavla</strong> sınav tarafının lideri.
+          İkisinin ortak noktası telefonun her gün açılması.
+        </p>
+        <p class="ask">Yapılacak iş bir ödül değil: bu ikisinin nasıl çalıştığını diğer on bire anlatmak.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section>
+    <span class="eyebrow">06 · Mağaza tablosu</span>
+    <h2>On üç mağaza, tek tabloda</h2>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Mağaza</th>
+            <th class="n">Hareket</th>
+            <th class="n">Ders</th>
+            <th class="n">Sınav</th>
+            <th class="n">Barista (PIN)</th>
+            <th>Telefon son açılış</th>
+          </tr>
+        </thead>
+        <tbody id="storeTable"></tbody>
+      </table>
+    </div>
+    <figcaption>Sıralama dönemdeki hareket sayısına göre.</figcaption>
+  </section>
+
+  <hr class="rule">
+
+  <footer>
+    <p>
+      <strong style="color:var(--ink)">Veri nereden geliyor:</strong> rakamlar 29 Kasım 2026'da
+      canlı sistemden okundu. Ders, sınav ve talep kayıtları kişi düzeyinde tutulur; ekran ve
+      reçete sayaçları yalnızca mağaza düzeyinde, kimseye bağlanmadan tutulur.
+      Uygulama geliştiricisinin kendi kullanımı hiçbir sayıya girmez.
+    </p>
+    <p>
+      <strong style="color:var(--ink)">Henüz ölçmediğimiz:</strong> uygulamanın içecek
+      tutarlılığına, misafir memnuniyetine ya da yeni baristanın işe alışma süresine etkisi.
+      İki haftalık veri bunu söylemeye yetmez. Çeyrek sonunda şikâyet kayıtları, mağaza denetim
+      puanları ve ilk vardiya süreleriyle eşleştirildiğinde o soru da cevaplanabilir.
+    </p>
+  </footer>
+
+</div>
+
+<script>
+  var hours = [0,5,11,0,0,0,0,8,19,29,82,163,191,351,244,125,40,266,273,52,106,81,103,32];
+
+  var days = [
+    ["16 Kas", 1], ["17 Kas", 0], ["18 Kas", 6],
+    ["19 Kas", 569], ["20 Kas", 493], ["21 Kas", 455],
+    ["22 Kas", 87], ["23 Kas", 74], ["24 Kas", 129], ["25 Kas", 83],
+    ["26 Kas", 111], ["27 Kas", 103], ["28 Kas", 70]
+  ];
+  var launch = { "19 Kas": 1, "20 Kas": 1, "21 Kas": 1 };
+
+  var recipes = [
+    ["Ristretto", 20], ["Tahinli Latte", 9], ["Caramel Macchiato", 9],
+    ["Caffè Americano", 8], ["Spanish Latte", 7], ["Lotus Biscoff Latte", 7],
+    ["Espresso Cortado", 7], ["Ube Matcha Latte", 7], ["Black Latte", 6]
+  ];
+
+  var phones = [
+    ["Sancaktepe", 9], ["Okan Üniversitesi", 8], ["Tuzla Marina", 7],
+    ["Limonlu Cadde", 6], ["Marmara Forum", 4], ["Metropol", 3]
+  ];
+
+  var idle = [
+    ["Metropol", 7], ["Pendik", 4], ["Marmara Forum", 4], ["Viaport Asya", 2],
+    ["Tuzla Marina", 2], ["Sancaktepe", 2], ["Okan Üniversitesi", 2], ["Vadi Kiosk", 1]
+  ];
+
+  var stores = [
+    ["Bursa Stadyum", 426, 388, 26, "4 (4)", "10 saat önce", "good"],
+    ["Moda Cadde", 287, 215, 47, "6 (6)", "12 saat önce", "good"],
+    ["Limonlu Cadde", 262, 232, 22, "5 (5)", "6 gün önce", "warn"],
+    ["Marmara Forum", 242, 242, 0, "8 (7)", "4 gün önce", "warn"],
+    ["MRF Cadde", 233, 202, 22, "8 (8)", "1 gün önce", "good"],
+    ["Sancaktepe", 203, 203, 0, "6 (6)", "9 gün önce", "warn"],
+    ["Pendik", 142, 121, 14, "8 (8)", "13 saat önce", "good"],
+    ["Viaport Asya", 137, 86, 38, "8 (8)", "1 gün önce", "good"],
+    ["Okan Üniversitesi", 104, 97, 4, "4 (4)", "8 gün önce", "warn"],
+    ["Tuzla Marina", 69, 51, 12, "7 (7)", "7 gün önce", "warn"],
+    ["Vadi Kiosk", 56, 31, 18, "5 (5)", "1 gün önce", "good"],
+    ["Metropol", 12, 0, 9, "10 (10)", "3 gün önce", "warn"],
+    ["Hilltown", 0, 0, 0, "5 (0)", "hiç bağlanmadı", "crit"]
+  ];
+
+  var fmt = function (n) { return n.toLocaleString("tr-TR"); };
+  var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+
+  (function () {
+    var host = document.getElementById("hours");
+    var axis = document.getElementById("hoursAxis");
+    var max = Math.max.apply(null, hours);
+    hours.forEach(function (v, i) {
+      var col = document.createElement("div");
+      col.className = "col";
+      col.tabIndex = 0;
+      var cls = "bar";
+      if (v >= 240) cls += " hi";
+      else if (v <= 20) cls += " dim";
+      col.innerHTML =
+        '<span class="tip">' + pad(i) + ":00 · " + fmt(v) + " hareket</span>" +
+        '<span class="' + cls + '" style="height:' + (v / max * 100) + '%"></span>';
+      host.appendChild(col);
+      var lb = document.createElement("span");
+      lb.textContent = i % 3 === 0 ? pad(i) : "";
+      axis.appendChild(lb);
+    });
+  })();
+
+  (function () {
+    var host = document.getElementById("days");
+    var axis = document.getElementById("daysAxis");
+    var max = 569;
+    days.forEach(function (d, i) {
+      var col = document.createElement("div");
+      col.className = "col";
+      col.tabIndex = 0;
+      col.innerHTML =
+        '<span class="tip">' + d[0] + " · " + fmt(d[1]) + " hareket</span>" +
+        '<span class="bar' + (launch[d[0]] ? " hi" : "") + '" style="height:' +
+        (d[1] / max * 100) + '%"></span>';
+      host.appendChild(col);
+      var lb = document.createElement("span");
+      lb.textContent = i % 2 === 0 ? d[0].replace(" Kas", "") : "";
+      axis.appendChild(lb);
+    });
+  })();
+
+  function barList(id, data, cls, suffix) {
+    var host = document.getElementById(id);
+    if (!host) return;
+    var max = data.reduce(function (m, d) { return Math.max(m, d[1]); }, 0);
+    data.forEach(function (d) {
+      var r = document.createElement("div");
+      r.className = "row";
+      r.innerHTML =
+        '<span class="nm">' + d[0] + "</span>" +
+        '<span class="tr"><span class="fl ' + (typeof cls === "function" ? cls(d[1]) : cls) +
+        '" style="width:' + Math.max(2, d[1] / max * 100) + '%"></span></span>' +
+        '<span class="vl">' + d[1] + (suffix || "") + "</span>";
+      host.appendChild(r);
+    });
+  }
+
+  barList("recipes", recipes, "");
+  barList("phones", phones, function (v) { return v >= 7 ? "crit" : "warn"; }, " gün");
+  barList("idle", idle, "s2");
+
+  (function () {
+    var tb = document.getElementById("storeTable");
+    stores.forEach(function (s) {
+      var tr = document.createElement("tr");
+      if (s[1] === 0) tr.className = "zero";
+      tr.innerHTML =
+        "<td>" + s[0] + "</td>" +
+        '<td class="n">' + fmt(s[1]) + "</td>" +
+        '<td class="n">' + fmt(s[2]) + "</td>" +
+        '<td class="n">' + s[3] + "</td>" +
+        '<td class="n">' + s[4] + "</td>" +
+        '<td><span class="tag ' + s[6] + '">' + s[5] + "</span></td>";
+      tb.appendChild(tr);
+    });
+  })();
+</script>
+</body>
+</html>

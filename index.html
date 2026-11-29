@@ -6,6 +6,18 @@
   <title>1401 Campus</title>
   <meta name="theme-color" content="#100E0D">
   <link rel="icon" href="/icons/logo.svg" type="image/svg+xml">
+  <script>
+    /*
+     * #/copsreport → /copsreport/ (Kahve Operasyonu kullanım raporu).
+     * Burada duruyor ki uygulama hiç yüklenmesin: rapor statik bir sayfadır,
+     * oturum, müfredat ve Firestore bağlantısı gerektirmez. Paylaşılan adres
+     * uygulamanın kendi adresi olsun diye kısayol olarak bırakıldı.
+     */
+    (function () {
+      var h = location.hash.replace(/\/$/, '');
+      if (h === '#/copsreport') location.replace('/copsreport/');
+    })();
+  </script>
 </head>
 <body>
   <div id="root"></div>
