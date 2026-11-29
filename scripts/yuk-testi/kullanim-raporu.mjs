@@ -43,6 +43,28 @@ const { signInWithEmailAndPassword } = await import('firebase/auth');
 await signInWithEmailAndPassword(fb.auth, dev.email, dev.password);
 console.log(`Geliştirici: ${dev.name} (${dev.uid})\n`);
 
+/* --- Zaman alanı tuzağı için kurgu ---------------------------------------
+ *
+ * clock/{uid}.at `serverTimestamp()` ile yazılır: okunurken sayı değil
+ * Timestamp nesnesi döner. Sayı bekleyen bir süzgeç bu belgelerin hepsini
+ * eler ve rapor "hiçbir mağaza telefonu açılmamış, derslik kodu hiç
+ * kullanılmamış" der. Bu kurgu tam olarak o durumu üretir.
+ */
+const { initializeApp, getApps } = await import('firebase-admin/app');
+const { getFirestore, Timestamp } = await import('firebase-admin/firestore');
+if (!getApps().length) initializeApp({ projectId: 'demo-playbook' });
+const adb = getFirestore();
+
+const birMagaza = (await adb.collection('stores').limit(1).get()).docs[0];
+const telefonHesabi = (await adb.collection('users').where('role', '==', 'store').limit(1).get()).docs[0];
+const KURGU = ['t-derslik-deneme'];
+await adb.doc('users/t-derslik-deneme').set({
+  role: 'derslik', storeId: birMagaza.id, active: true, label: 'Derslik girişi (deneme)', createdAt: Date.now()
+});
+/* Gerçek Timestamp: serverTimestamp() okunduğunda bu tipte gelir. */
+await adb.doc('clock/t-derslik-deneme').set({ at: Timestamp.now() });
+if (telefonHesabi) await adb.doc(`clock/${telefonHesabi.id}`).set({ at: Timestamp.now() });
+
 /* --- 1. Rapor üretimi --- */
 const adimlar = [];
 const r = await rapor.raporUret(30, (s) => adimlar.push(s));
@@ -65,6 +87,15 @@ kontrol('mağaza toplamı genel toplamı aşmıyor', true, magazaToplam <= r.oze
 kontrol('kullanan kişi aktif barista sayısını aşmıyor', true, r.ozet.kisi <= r.ozet.aktifBarista);
 const magazaKisi = r.magazalar.reduce((n, x) => n + x.kullanan, 0);
 kontrol('mağaza kırılımındaki kişi toplamı tutarlı', true, magazaKisi <= r.ozet.aktifBarista);
+
+/* --- 6b. Timestamp alanları okunuyor mu (gerileme denetimi) --- */
+kontrol('derslik hesabı sayıldı', true, r.derslik.toplam >= 1);
+kontrol('derslik izi görüldü (Timestamp okunuyor)', true, r.derslik.kullanilan >= 1);
+kontrol('derslik son girişi zaman veriyor', 'number', typeof r.derslik.son);
+if (telefonHesabi) {
+  const telefonlu = r.magazalar.filter((x) => x.telefonSon !== null);
+  kontrol('mağaza telefonunun son açılışı okunuyor', true, telefonlu.length >= 1);
+}
 
 /* --- 7. Bölüm durumları --- */
 const bilinmeyen = r.bolumler.filter((b) => b.durum !== 'hazir' && b.durum !== 'bekliyor');
@@ -142,6 +173,12 @@ console.log(`  terk %${r.ozet.terkOrani} · hata ${r.ozet.hata} · açık geri b
 console.log(`  müdahale maddesi: ${r.mudahale.length} · hazır bölüm: ${r.bolumler.filter((b) => b.durum === 'hazir').length}/${r.bolumler.length}`);
 for (const b of r.bolumler.filter((x) => x.durum === 'bekliyor')) console.log(`    bekliyor: ${b.baslik} — ${b.not}`);
 for (const x of r.mudahale) console.log(`    müdahale: ${x.baslik}`);
+
+/* --- Kurguyu topla --- */
+for (const id of KURGU) {
+  await adb.doc(`users/${id}`).delete().catch(() => {});
+  await adb.doc(`clock/${id}`).delete().catch(() => {});
+}
 
 const kaldi = SONUC.filter((x) => !x.ok).length;
 console.log(`\n${SONUC.length} denetim · geçti ${SONUC.length - kaldi} · kaldı ${kaldi}`);

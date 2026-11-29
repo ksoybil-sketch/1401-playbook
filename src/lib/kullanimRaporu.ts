@@ -122,6 +122,24 @@ const medyan = (xs: number[]): number | null => {
   const m = s.length >> 1;
   return s.length % 2 ? s[m] : Math.round((s[m - 1] + s[m]) / 2);
 };
+/**
+ * Zaman alanını milisaniyeye çevirir.
+ *
+ * Uygulamadaki zaman alanlarının çoğu `Date.now()` ile yazılır, yani sayıdır.
+ * Tek istisna `clock/{uid}.at`: kural onu `request.time`'a eşit olmaya
+ * zorladığı için `serverTimestamp()` ile yazılır ve okunurken **Timestamp**
+ * nesnesi döner. Sayı bekleyen bir süzgeç bu belgelerin hepsini eler; o zaman
+ * mağaza telefonlarının son açılışı ve derslik izleri boş görünür.
+ */
+const ms = (v: unknown): number => {
+  if (typeof v === 'number') return v;
+  if (v && typeof v === 'object') {
+    const t = v as { toMillis?: () => number; seconds?: number };
+    if (typeof t.toMillis === 'function') return t.toMillis();
+    if (typeof t.seconds === 'number') return t.seconds * 1000;
+  }
+  return 0;
+};
 const enCok = (m: Map<string, number>, n: number): Sayim[] =>
   [...m].sort((a, b) => b[1] - a[1]).slice(0, n).map(([ad, x]) => ({ ad, n: x }));
 
@@ -221,7 +239,7 @@ export async function raporUret(gun: number, ilerleme?: (s: string) => void): Pr
   const aktifBaristalar = baristas.filter((b) => b.active !== false);
   const pinli = aktifBaristalar.filter((b) => !b.pinPending);
   const sonEtkinlik = new Map<string, number>(
-    clock.filter((c) => typeof c.at === 'number').map((c) => [c.id, c.at as number])
+    clock.map((c) => [c.id, ms(c.at)] as [string, number]).filter(([, at]) => at > 0)
   );
   /* Mağaza telefonu ayrı bir hesaptır: users.role == 'store'. Son açılışı
      clock belgesinden ya da hesabın kendi lastSeenAt alanından gelir. */
@@ -229,7 +247,7 @@ export async function raporUret(gun: number, ilerleme?: (s: string) => void): Pr
   const telefonSonu = (storeId: string): number | null => {
     const mine = telefonlar.filter((u) => u.storeId === storeId);
     const en = mine.reduce(
-      (m, u) => Math.max(m, sonEtkinlik.get(String(u.id)) || 0, Number(u.lastSeenAt) || 0),
+      (m, u) => Math.max(m, sonEtkinlik.get(String(u.id)) || 0, ms(u.lastSeenAt)),
       0
     );
     return en || null;
